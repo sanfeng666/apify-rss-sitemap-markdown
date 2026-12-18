@@ -1,0 +1,32 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Feed & Sitemap Items",
+      "transformation": {
+        "fields": [
+          "sourceType",
+          "feedTitle",
+          "title",
+          "author",
+          "publishedAt",
+          "categories",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "sourceType": { "label": "Type", "format": "text" },
+          "feedTitle": { "label": "Feed", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "author": { "label": "Author", "format": "text" },
+          "publishedAt": { "label": "Published / Lastmod", "format": "date" },
+          "categories": { "label": "Categories", "format": "array" },
+          "url": { "label": "URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

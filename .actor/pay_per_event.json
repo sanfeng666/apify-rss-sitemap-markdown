@@ -1,0 +1,9 @@
+{
+  "pricingPerEvent": {
+    "item-extracted": {
+      "eventTitle": "Feed or sitemap item extracted",
+      "eventDescription": "Charged per matched RSS, Atom, JSON Feed, or XML Sitemap item returned ($0.80 / 1,000 items). Zero startup fee; unreachable sources cost $0.",
+      "eventPriceUsd": 0.0008
+    }
+  }
+}

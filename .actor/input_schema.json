@@ -1,0 +1,91 @@
+{
+  "title": "RSS, Atom, JSON Feed & Sitemap Monitor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sources": {
+      "title": "Feed URLs, Sitemap URLs, or website URLs (auto-discovers feeds)",
+      "type": "array",
+      "description": "Pass RSS 2.0, Atom 1.0, JSON Feed, XML Sitemap (`sitemap.xml`), Sitemap Index URLs, or bare website homepages (auto-discovers RSS/Atom alternate links).",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "https://github.blog/feed/",
+        "https://techcrunch.com/feed/",
+        "https://apify.com/sitemap.xml"
+      ]
+    },
+    "startUrls": {
+      "title": "Start URLs (Apify request list format, optional)",
+      "type": "array",
+      "description": "Optional standard `[{ \"url\": \"https://...\" }]` list merged with `sources`.",
+      "editor": "requestListSources",
+      "default": []
+    },
+    "publishedWithinHours": {
+      "title": "Only items published within last N hours (cron mode, optional)",
+      "type": "integer",
+      "description": "Ideal for hourly or daily n8n / Make / Zapier schedules (e.g. `24` returns only items from the last 24 hours).",
+      "minimum": 1
+    },
+    "publishedAfter": {
+      "title": "Published after ISO date (optional)",
+      "type": "string",
+      "description": "Only return items published/modified on or after this ISO date (e.g. `2026-12-01`).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "keyword": {
+      "title": "Keyword filter (optional)",
+      "type": "string",
+      "description": "Case-insensitive substring matched against title, summary, categories, and URL.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "urlContains": {
+      "title": "URL path substring filter (optional)",
+      "type": "string",
+      "description": "Useful for sitemaps to target specific sections (e.g. `/blog/`, `/docs/`, `/products/`).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "fetchFullArticle": {
+      "title": "Fetch each item URL & extract full-article Markdown",
+      "type": "boolean",
+      "description": "When enabled, fetches every matched item link via pure HTTP and extracts clean LLM/RAG Markdown from `<article>` / `<main>`.",
+      "default": false
+    },
+    "maxChildSitemaps": {
+      "title": "Max child sitemaps to follow (for sitemap indexes)",
+      "type": "integer",
+      "description": "Maximum child sitemap XML files fetched when a URL is a `<sitemapindex>`.",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "maxItemsPerSource": {
+      "title": "Max items per source",
+      "type": "integer",
+      "description": "Maximum items returned per feed or sitemap URL.",
+      "default": 15,
+      "minimum": 1,
+      "maximum": 2000
+    },
+    "maxTotalItems": {
+      "title": "Max total items (budget cap)",
+      "type": "integer",
+      "description": "Hard cap on total returned items across all sources.",
+      "default": 40,
+      "minimum": 1,
+      "maximum": 20000
+    },
+    "concurrency": {
+      "title": "Parallel source concurrency",
+      "type": "integer",
+      "description": "Number of feeds/sitemaps parsed concurrently.",
+      "default": 4,
+      "minimum": 1,
+      "maximum": 12
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "rss-atom-sitemap-markdown-monitor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Fast pure-HTTP RSS 2.0, Atom 1.0, JSON Feed & XML Sitemap Parser with auto-discovery and clean LLM/RAG full-article Markdown extraction.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node tests/run-tests.mjs"
+  },
+  "dependencies": {
+    "apify": "^4.0.0"
+  }
+}

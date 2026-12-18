@@ -1,0 +1,13 @@
+{
+  "actorSpecification": 1,
+  "name": "rss-atom-sitemap-markdown-monitor",
+  "title": "RSS, Atom, JSON Feed & Sitemap Markdown Monitor ($0.8/1k)",
+  "description": "Fast pure-HTTP RSS 2.0, Atom 1.0, JSON Feed & XML Sitemap (including sitemap indexes) parser with auto-discovery, recency/keyword filters, and optional full-article LLM Markdown extraction. Built for n8n, Make, Zapier, AI RAG pipelines, and SEO monitoring. Flat $0.80/1k items, zero startup fee, unreachable sources $0.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
